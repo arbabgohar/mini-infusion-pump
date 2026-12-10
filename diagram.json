@@ -15,22 +15,214 @@
       "id": "led_heartbeat",
       "top": -40,
       "left": 180,
-      "attrs": { "color": "green", "label": "HB" }
+      "attrs": {
+        "color": "green",
+        "label": "HB"
+      }
     },
     {
       "type": "wokwi-resistor",
       "id": "r1",
       "top": 40,
       "left": 180,
-      "attrs": { "value": "220" }
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_state_idle",
+      "top": -90,
+      "left": 0,
+      "attrs": {
+        "color": "blue",
+        "label": "idle"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_state_programmed",
+      "top": -90,
+      "left": 45,
+      "attrs": {
+        "color": "yellow",
+        "label": "programmed"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_state_infusing",
+      "top": -90,
+      "left": 90,
+      "attrs": {
+        "color": "green",
+        "label": "infusing"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_state_paused",
+      "top": -90,
+      "left": 135,
+      "attrs": {
+        "color": "orange",
+        "label": "paused"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_state_alarm",
+      "top": -90,
+      "left": 180,
+      "attrs": {
+        "color": "red",
+        "label": "alarm"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_state_complete",
+      "top": -90,
+      "left": 225,
+      "attrs": {
+        "color": "white",
+        "label": "complete"
+      }
     }
   ],
   "connections": [
-    [ "esp:TX", "$serialMonitor:RX", "", [] ],
-    [ "esp:RX", "$serialMonitor:TX", "", [] ],
-    [ "esp:2", "r1:1", "green", [ "h0" ] ],
-    [ "r1:2", "led_heartbeat:A", "green", [ "h0" ] ],
-    [ "led_heartbeat:C", "esp:GND.1", "black", [ "h0" ] ]
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:2",
+      "r1:1",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "r1:2",
+      "led_heartbeat:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "led_heartbeat:C",
+      "esp:GND.1",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "esp:4",
+      "led_state_idle:A",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led_state_idle:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:5",
+      "led_state_programmed:A",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led_state_programmed:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:6",
+      "led_state_infusing:A",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led_state_infusing:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:7",
+      "led_state_paused:A",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led_state_paused:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:15",
+      "led_state_alarm:A",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led_state_alarm:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:16",
+      "led_state_complete:A",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led_state_complete:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ]
   ],
   "dependencies": {}
 }
