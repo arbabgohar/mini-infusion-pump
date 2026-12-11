@@ -88,6 +88,105 @@
         "color": "white",
         "label": "complete"
       }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_settings",
+      "top": 0,
+      "left": -170,
+      "attrs": {
+        "color": "blue",
+        "label": "Settings",
+        "key": "1"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_start",
+      "top": 55,
+      "left": -170,
+      "attrs": {
+        "color": "green",
+        "label": "Start",
+        "key": "2"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_pause",
+      "top": 110,
+      "left": -170,
+      "attrs": {
+        "color": "orange",
+        "label": "Pause",
+        "key": "3"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_resume",
+      "top": 165,
+      "left": -170,
+      "attrs": {
+        "color": "green",
+        "label": "Resume",
+        "key": "4"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_occlusion",
+      "top": 220,
+      "left": -170,
+      "attrs": {
+        "color": "red",
+        "label": "Occlusion",
+        "key": "5"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_done",
+      "top": 275,
+      "left": -170,
+      "attrs": {
+        "color": "white",
+        "label": "Done",
+        "key": "6"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_clear",
+      "top": 330,
+      "left": -170,
+      "attrs": {
+        "color": "yellow",
+        "label": "Clear",
+        "key": "7"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_ack",
+      "top": 385,
+      "left": -170,
+      "attrs": {
+        "color": "blue",
+        "label": "Ack",
+        "key": "8"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_bleoff",
+      "top": 440,
+      "left": -170,
+      "attrs": {
+        "color": "black",
+        "label": "BLE off",
+        "key": "9"
+      }
     }
   ],
   "connections": [
@@ -222,6 +321,114 @@
       [
         "v0"
       ]
+    ],
+    [
+      "btn_settings:1.l",
+      "esp:8",
+      "gold",
+      []
+    ],
+    [
+      "btn_settings:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_start:1.l",
+      "esp:9",
+      "gold",
+      []
+    ],
+    [
+      "btn_start:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_pause:1.l",
+      "esp:10",
+      "gold",
+      []
+    ],
+    [
+      "btn_pause:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_resume:1.l",
+      "esp:11",
+      "gold",
+      []
+    ],
+    [
+      "btn_resume:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_occlusion:1.l",
+      "esp:12",
+      "gold",
+      []
+    ],
+    [
+      "btn_occlusion:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_done:1.l",
+      "esp:13",
+      "gold",
+      []
+    ],
+    [
+      "btn_done:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_clear:1.l",
+      "esp:14",
+      "gold",
+      []
+    ],
+    [
+      "btn_clear:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_ack:1.l",
+      "esp:17",
+      "gold",
+      []
+    ],
+    [
+      "btn_ack:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_bleoff:1.l",
+      "esp:18",
+      "gold",
+      []
+    ],
+    [
+      "btn_bleoff:2.l",
+      "esp:GND.1",
+      "black",
+      []
     ]
   ],
   "dependencies": {}
