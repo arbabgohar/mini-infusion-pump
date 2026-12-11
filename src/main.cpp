@@ -10,6 +10,34 @@ static const uint8_t PIN_HEARTBEAT = 2;
 // idle, programmed, infusing, paused, alarm, complete
 static const uint8_t PIN_STATE_LED[pump::STATE_COUNT] = {4, 5, 6, 7, 15, 16};
 
+static const uint32_t DEBOUNCE_MS = 30;
+static const float PRESET_RATE_ML_H = 5.0f;
+static const float PRESET_VOLUME_ML = 50.0f;
+
+// One button per event. A button counts as pressed only after its reading
+// has stayed the same for DEBOUNCE_MS (real buttons flicker when pressed).
+struct ButtonInput {
+    uint8_t pin;
+    const char* name;
+    Event event;
+    bool lastReadingPressed;
+    bool stablePressed;
+    uint32_t lastChangeMs;
+};
+
+static ButtonInput buttons[] = {
+    {8,  "Settings",  Event::SettingsValid,     false, false, 0},
+    {9,  "Start",     Event::StartCommand,      false, false, 0},
+    {10, "Pause",     Event::PauseCommand,      false, false, 0},
+    {11, "Resume",    Event::ResumeCommand,     false, false, 0},
+    {12, "Occlusion", Event::OcclusionDetected, false, false, 0},
+    {13, "Done",      Event::VolumeReached,     false, false, 0},
+    {14, "Clear",     Event::AlarmCleared,      false, false, 0},
+    {17, "Ack",       Event::EndAcknowledged,   false, false, 0},
+    {18, "BLE off",   Event::BleDisconnected,   false, false, 0},
+};
+static const size_t BUTTON_COUNT = sizeof(buttons) / sizeof(buttons[0]);
+
 static pump::PumpStateMachine machine;
 static float rate_ml_h = 0.0f;
 static float volume_ml = 0.0f;
@@ -40,9 +68,24 @@ static bool fireEvent(Event event) {
     return false;
 }
 
+// REQ-001, REQ-002, REQ-005: settings must be valid before the pump is programmed
+static void applySettings(float r, float v) {
+    if (!pump::areSettingsValid(r, v)) {
+        Serial.printf("[REJECTED] rate %.2f mL/h, volume %.2f mL (allowed: rate 0.1-10.0, volume 0.1-100)\n", r, v);
+        return;
+    }
+    if (fireEvent(Event::SettingsValid)) {
+        rate_ml_h = r;
+        volume_ml = v;
+        Serial.printf("[SETTINGS] accepted: rate %.2f mL/h, volume %.2f mL\n", r, v);
+    }
+}
+
 static void printHelp() {
     Serial.println("Commands: set <rate mL/h> <volume mL> | start | pause | resume |");
     Serial.println("          occlusion | done | clear | ack | ble-off | status | log | help");
+    Serial.println("Buttons: Settings (5 mL/h, 50 mL) | Start | Pause | Resume | Occlusion |");
+    Serial.println("         Done | Clear | Ack | BLE off");
 }
 
 static void printStatus() {
@@ -73,15 +116,7 @@ static void handleCommand(String line) {
             Serial.println("[CMD] usage: set <rate mL/h> <volume mL>");
             return;
         }
-        if (!pump::areSettingsValid(r, v)) {
-            Serial.printf("[REJECTED] rate %.2f mL/h, volume %.2f mL (allowed: rate 0.1-10.0, volume 0.1-100)\n", r, v);
-            return;
-        }
-        if (fireEvent(Event::SettingsValid)) {
-            rate_ml_h = r;
-            volume_ml = v;
-            Serial.printf("[SETTINGS] accepted: rate %.2f mL/h, volume %.2f mL\n", r, v);
-        }
+        applySettings(r, v);
     } else if (line == "start") {
         fireEvent(Event::StartCommand);
     } else if (line == "pause") {
@@ -109,11 +144,36 @@ static void handleCommand(String line) {
     }
 }
 
+static void pollButtons(uint32_t now) {
+    for (size_t i = 0; i < BUTTON_COUNT; ++i) {
+        ButtonInput& b = buttons[i];
+        bool pressed = (digitalRead(b.pin) == LOW);  // pressed pulls the pin to ground
+        if (pressed != b.lastReadingPressed) {
+            b.lastReadingPressed = pressed;
+            b.lastChangeMs = now;
+        }
+        if ((now - b.lastChangeMs) >= DEBOUNCE_MS && pressed != b.stablePressed) {
+            b.stablePressed = pressed;
+            if (pressed) {
+                Serial.printf("[BUTTON] %s\n", b.name);
+                if (b.event == Event::SettingsValid) {
+                    applySettings(PRESET_RATE_ML_H, PRESET_VOLUME_ML);
+                } else {
+                    fireEvent(b.event);
+                }
+            }
+        }
+    }
+}
+
 void setup() {
     Serial.begin(115200);
     pinMode(PIN_HEARTBEAT, OUTPUT);
     for (size_t i = 0; i < pump::STATE_COUNT; ++i) {
         pinMode(PIN_STATE_LED[i], OUTPUT);
+    }
+    for (size_t i = 0; i < BUTTON_COUNT; ++i) {
+        pinMode(buttons[i].pin, INPUT_PULLUP);
     }
     showState();
     Serial.println("[BOOT] Mini Infusion Pump Simulator - Firmware v0.1");
@@ -132,6 +192,8 @@ void loop() {
     }
 
     uint32_t now = millis();
+    pollButtons(now);
+
     if (now - lastBeatMs >= 500) {
         lastBeatMs = now;
         beatOn = !beatOn;
