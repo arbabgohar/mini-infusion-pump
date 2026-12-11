@@ -22,4 +22,5 @@ stateDiagram-v2
 
 ## Software-in-the-loop Demonstration of pump state
 The pump state machine from the SysML v2 model running on a simulated ESP32-S3 in Wokwi: each command moves the pump through idle, programmed, infusing, paused, alarm, and complete (one LED per state), while commands that aren't allowed in the current state are ignored and logged.
-<img width="640" height="404" alt="lowquality" src="https://github.com/user-attachments/assets/8054614d-2f29-4476-a5bc-64fc30a45344" />
+<img width="496" height="448" alt="Demo-ezgif com-optimize" src="https://github.com/user-attachments/assets/ae563cf7-8894-4c98-af90-e5aef27cccbe" />
+
