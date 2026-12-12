@@ -128,7 +128,7 @@ void test_REQ_005_start_ignored_in_idle(void) {
 }
 
 // Every state with every event: 6 x 9 = 54 pairs, 8 legal, 46 must be ignored
-void test_MODEL_all_other_state_event_pairs_are_ignored(void) {
+void test_REQ_011_all_other_state_event_pairs_are_ignored(void) {
     int taken = 0;
     int ignored = 0;
     for (size_t s = 0; s < pump::STATE_COUNT; ++s) {
@@ -167,7 +167,7 @@ void test_REQ_008_ble_disconnect_ignored_in_every_state(void) {
 }
 
 // ---- Design decision with no numbered requirement yet ----
-void test_DESIGN_alarm_requires_clear_then_deliberate_resume(void) {
+void test_REQ_010_alarm_requires_clear_then_deliberate_resume(void) {
     PumpStateMachine sm;
     moveTo(sm, State::Alarm);
     TEST_ASSERT_FALSE(sm.handleEvent(Event::ResumeCommand, 1));
@@ -233,9 +233,9 @@ int main(void) {
     RUN_TEST(test_MODEL_alarm_cleared_goes_paused);
     RUN_TEST(test_REQ_006_complete_acknowledged_goes_idle);
     RUN_TEST(test_REQ_005_start_ignored_in_idle);
-    RUN_TEST(test_MODEL_all_other_state_event_pairs_are_ignored);
+    RUN_TEST(test_REQ_011_all_other_state_event_pairs_are_ignored);
     RUN_TEST(test_REQ_008_ble_disconnect_ignored_in_every_state);
-    RUN_TEST(test_DESIGN_alarm_requires_clear_then_deliberate_resume);
+    RUN_TEST(test_REQ_010_alarm_requires_clear_then_deliberate_resume);
     RUN_TEST(test_REQ_009_transition_logged_with_timestamp);
     RUN_TEST(test_REQ_009_ignored_event_is_not_logged);
     RUN_TEST(test_REQ_009_entering_alarm_is_logged);
