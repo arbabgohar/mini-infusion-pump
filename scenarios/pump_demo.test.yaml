@@ -1,0 +1,51 @@
+name: Pump demo sequence
+version: 1
+author: Arbab
+steps:
+  - wait-serial: "[BOOT] Mini Infusion Pump Simulator"
+  - delay: 200ms
+
+  # REQ-005: start is ignored until settings are valid
+  - write-serial: "start\n"
+  - wait-serial: "IGNORED StartCommand while idle"
+
+  # REQ-001, REQ-002: out-of-range settings are rejected
+  - write-serial: "set 11 50\n"
+  - wait-serial: "[REJECTED]"
+
+  # Valid settings, then the normal path
+  - write-serial: "set 5 50\n"
+  - wait-serial: "idle -> programmed (event: SettingsValid)"
+  - write-serial: "start\n"
+  - wait-serial: "programmed -> infusing (event: StartCommand)"
+
+  # REQ-008: a BLE disconnect changes nothing
+  - write-serial: "ble-off\n"
+  - wait-serial: "IGNORED BleDisconnected while infusing"
+
+  - write-serial: "pause\n"
+  - wait-serial: "infusing -> paused (event: PauseCommand)"
+  - write-serial: "resume\n"
+  - wait-serial: "paused -> infusing (event: ResumeCommand)"
+
+  # REQ-004: occlusion raises the alarm
+  - write-serial: "occlusion\n"
+  - wait-serial: "infusing -> alarm (event: OcclusionDetected)"
+
+  # Alarm cannot jump straight back to infusing
+  - write-serial: "resume\n"
+  - wait-serial: "IGNORED ResumeCommand while alarm"
+  - write-serial: "clear\n"
+  - wait-serial: "alarm -> paused (event: AlarmCleared)"
+  - write-serial: "resume\n"
+  - wait-serial: "paused -> infusing (event: ResumeCommand)"
+
+  # REQ-006: completion
+  - write-serial: "done\n"
+  - wait-serial: "infusing -> complete (event: VolumeReached)"
+  - write-serial: "ack\n"
+  - wait-serial: "complete -> idle (event: EndAcknowledged)"
+
+  # REQ-009: every state change was logged (9 transitions)
+  - write-serial: "log\n"
+  - wait-serial: "[LOG] 9 entries"
