@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  native-tests:
+    name: Native unit tests and traceability
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Run native unit tests
+        run: pio test -e native
+      - name: Check the traceability matrix is up to date
+        run: |
+          python scripts/traceability.py
+          git diff --exit-code docs/traceability.md
+
+  firmware-simulation:
+    name: Build firmware and run Wokwi simulation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Build ESP32-S3 firmware
+        run: pio run
+      - name: Boot smoke test
+        uses: wokwi/wokwi-ci-action@v1
+        with:
+          token: ${{ secrets.WOKWI_CLI_TOKEN }}
+          path: /
+          timeout: 5000
+          expect_text: "Mini Infusion Pump Simulator - Firmware v0.1"
+          fail_text: "Guru Meditation Error"
+      - name: Demo sequence scenario
+        uses: wokwi/wokwi-ci-action@v1
+        with:
+          token: ${{ secrets.WOKWI_CLI_TOKEN }}
+          path: /
+          timeout: 30000
+          scenario: scenarios/pump_demo.test.yaml
