@@ -1,0 +1,12 @@
+requirement,model_element,code,hardware_pending,notes
+REQ_001,InfusionPump.controller; guard before idle to programmed,pump_settings.cpp isRateValid; main.cpp applySettings,no,Rate 0.1-10.0 mL/h inclusive; NaN rejected
+REQ_002,InfusionPump.controller; guard before idle to programmed,pump_settings.cpp isVolumeValid; main.cpp applySettings,no,Volume 0.1-100 mL inclusive
+REQ_003,InfusionPump.stepperMotor,not implemented yet,yes,Needs stepper delivery; no test yet
+REQ_004,PumpStates transition infusing_to_alarm; InfusionPump.occlusionSensor,pump_state_machine.cpp nextState,yes,State change tested; 1 s stop time needs motor and sensor on hardware
+REQ_005,PumpStates transitions idle_to_programmed and programmed_to_infusing,pump_settings.cpp areSettingsValid; pump_state_machine.cpp nextState,no,Start is ignored until settings are valid
+REQ_006,PumpStates transitions infusing_to_complete and complete_to_idle,pump_state_machine.cpp nextState,yes,Alarm output (buzzer) and motor stop not implemented yet
+REQ_007,PumpStates entry then idle,pump_state_machine.cpp PumpStateMachine constructor,no,New machine always starts in idle
+REQ_008,No transition for BleDisconnected (by design),pump_state_machine.cpp nextState,yes,State machine ignores disconnect; delivery continuity to verify with motor and real BLE
+REQ_009,PumpStates (every transition is logged),pump_state_machine.cpp handleEvent,no,Log is in RAM only; timestamps are ms since boot; 32 entries then counts dropped
+REQ_010,PumpStates transition alarm_to_paused,pump_state_machine.cpp nextState,no,Alarm never goes straight back to infusing
+REQ_011,Absence of undefined transitions,pump_state_machine.cpp handleEvent,no,All 46 other state-event pairs are ignored
