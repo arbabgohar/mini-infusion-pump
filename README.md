@@ -1,5 +1,5 @@
 # Purpose
-I am currently working with the MediCoat stent coating machine, which integrates a Harvard syringe pump and an ultrasonic spray system. The MediCoat software communicates with the pump by sending control signals to pump fluid delivery. This led to in automated fluid delivery systems and inspired me to develop a miniature infusion pump prototype as an independent project, exploring software-controlled dosing, flow rate regulation, and hardware software integration.
+I am currently working with the MediCoat stent coating machine, which integrates a Harvard syringe pump and an ultrasonic spray system. The MediCoat software communicates with the pump by sending control signals to pump fluid delivery. This led me to create a automated fluid delivery systems and inspired me to develop a miniature infusion pump prototype as an independent project, exploring software-controlled dosing, flow rate regulation, and hardware software integration.
 
 # Mini Infusion Pump Simulator
 A infusion pump simulator on an ESP32-S3
