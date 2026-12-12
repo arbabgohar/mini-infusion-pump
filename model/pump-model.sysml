@@ -30,6 +30,12 @@ package Package1 {
 		requirement REQ_009_eventLog {
 			doc /* State changes and alarms shall be logged with timestamps. */
 		}
+		requirement REQ_010_alarmRecovery {
+			doc /* After an alarm is cleared the pump shall enter the paused state and shall not resume infusing until a deliberate resume command is given. */
+		}
+		requirement REQ_011_invalidCommandIgnored {
+			doc /* A command or event that is not a valid transition from the current state shall be ignored and shall not change the pump state or the event log. */
+		}
 	}
 	part def InfusionPump {
 		part controller;
@@ -66,5 +72,14 @@ package Package1 {
 		transition infusing_to_complete first infusing accept VolumeReached then complete;
 		transition alarm_to_paused first alarm accept AlarmCleared then paused;
 		transition complete_to_idle first complete accept EndAcknowledged then idle;
+		view 'diagram view' : StandardViewDefinitions::StateTransitionView {
+			expose Package1::PumpStates;
+			expose paused_to_infusing;
+			expose InfusionPump;
+			expose InfusionPump::controller;
+		}
+	}
+	item def BleDisconnected {
+		doc /* Intentionally has no transition: a BLE disconnect must not change the pump state (REQ_008). */
 	}
 }
